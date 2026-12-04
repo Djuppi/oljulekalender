@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Øljulekalender 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Archivo:wght@400;500&family=Archivo+Narrow:wght@600&display=swap">
+<style>
+/* Hallmark · shape: Index wall over a ledger · genre: editorial · theme: Solstice (deal 1/3, seed personal-beer-advent-calendar-771a·0690d3ee·2026-11-10·r0) · redesign: full
+ * hero: Stage, the door wall on seven columns · nav: masthead, wordmark and the door count · footer: colophon with the owner's test tools · imagery: the product (Vinmonopolet bottle shots) · signature: the 24-door wall, Christmas Eve as the double door · solstice: dusk
+ * axes: dark/high-contrast-serif/warm · posture: restrained · contrast: pass · fold: pass · job: open today's door · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: H, the wall and tonight's bottle compete; the wall owns the first screen and the bottle waits below it */
+/* Hallmark · waive 82 · the 24 doors are the calendar itself, each one a control that opens its own beer · one door per December day is the object being given */
+/* Hallmark · waive 39b · each door is a 130px calendar door holding a bottle, not a 48px marketing button · the door wall is the calendar being opened */
+/* Hallmark · motion: one orchestrated moment, the door swings open on its hinge and the tasting card grows out of the bottle behind it; reduced motion skips both */
+/* Hallmark · waive 59 · the 56px gap only appears for a signed-out calendar visitor, when tonight's bottle block is empty and collapses · with doors loaded the gaps are 120px and over */
+/* Hallmark · dismissed 77 · four sections on a thin prompt: the wall, tonight's bottle, the ledger and the colophon are all the calendar holds */
+/* Hallmark · dropped #dChips, #dNotes, #dScales, #dExtra, #dImg · the tasting card's chips, notes, scales and extras now render as one ruled list in #dFacts, the picture in #dImgWrap */
+@import url("./tokens.css");
+@import url("./base.css");
+[hidden] { display: none !important; }
+
+:root {
+  color-scheme: dark;
+  /* Solstice dusk: plum-brown evening under cream ink; raised wells stay cream */
+  --color-paper: oklch(27% 0.05 40); --color-paper-2: oklch(31% 0.05 40); --color-paper-3: oklch(19% 0.04 40);
+  --color-ink: oklch(94% 0.03 80); --color-ink-2: oklch(87% 0.03 78); --color-muted: oklch(77% 0.05 70);
+  --color-rule: oklch(42% 0.05 45);
+  --color-gold: oklch(78% 0.14 80); --color-gold-2: oklch(84% 0.11 80);
+  --color-well: oklch(94% 0.03 80); --color-well-2: oklch(97% 0.02 85); --color-well-ink: oklch(27% 0.05 50);
+  --color-well-ink-2: oklch(36% 0.05 50); --color-well-muted: oklch(42% 0.06 55); --color-well-rule: oklch(84% 0.06 78);
+  --color-scrim: oklch(15% 0.03 40 / 0.75);
+  --door: oklch(89% 0.05 80); --door-2: oklch(84% 0.06 78);
+  --shadow-card: 10px 10px 0 var(--color-paper-3);
+  --shadow-door: 6px 6px 0 var(--color-paper-3);
+  --color-focus: var(--color-gold);
+}
+dialog { --color-focus: var(--color-accent); }
+.door img, .shot img { mix-blend-mode: multiply; }
+body { background: var(--color-paper); color: var(--color-ink); }
+.container { padding-left: max(var(--gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)); }
+.small { font: 600 var(--text-xs)/1.35 var(--font-outlier); color: var(--color-muted); }
+
+/* masthead */
+.mast { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-xs) var(--space-lg); padding-block: var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.mark { font: 400 var(--text-xl)/1 var(--font-display); color: var(--color-ink); text-decoration: none; }
+.count { font-size: var(--text-sm); color: var(--color-ink-2); font-variant-numeric: tabular-nums; }
+.testbanner { margin-top: var(--space-md); padding: var(--space-sm) var(--space-md); border: var(--rule-hair) dashed var(--color-gold); color: var(--color-gold-2); font-size: var(--text-sm); max-width: 72ch; }
+
+/* hero: text on five columns, the wall on seven */
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: center; min-height: calc(100dvh - 88px); padding-block: var(--space-xl); }
+.hero h1 { font-size: var(--text-display); max-width: 11ch; }
+.hero .lead { margin-top: var(--space-lg); color: var(--color-ink-2); max-width: 34ch; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg); margin-top: var(--space-xl); }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-xl); border: 0; border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font: 600 var(--text-sm)/1 var(--font-outlier); white-space: nowrap; cursor: pointer; text-decoration: none; transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn:hover { background: color-mix(in oklab, var(--color-accent) 86%, var(--color-ink)); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+.link { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-ink); font: 600 var(--text-sm)/1 var(--font-outlier); text-decoration: none; border-bottom: var(--rule-bar) solid var(--color-ink); transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.link:hover { color: var(--color-gold-2); border-color: var(--color-gold-2); }
+.link:active { transform: translateY(1px); }
+.link:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+
+/* the wall: five by five, Christmas Eve takes two cells */
+.wall { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-sm); width: min(100%, calc(100dvh - 200px)); max-width: 100%; justify-self: end; }
+.door { position: relative; aspect-ratio: 1; max-width: 100%; padding: 0; border: 0; border-radius: var(--radius-card); background: var(--door); color: var(--color-well-ink); cursor: pointer; box-shadow: var(--shadow-door); font: inherit; overflow: hidden; transition: transform var(--dur-short) var(--ease-out); }
+.door.eve { grid-column: span 2; aspect-ratio: auto; }
+.door::before, .door::after { content: ""; position: absolute; background: var(--color-gold); }
+.door::before { left: 50%; top: 0; bottom: 0; width: var(--rule-hair); }
+.door::after { top: 50%; left: 0; right: 0; height: var(--rule-hair); }
+.door .n { position: absolute; inset: 0; display: grid; place-items: center; z-index: 1; }
+.door .n span { display: grid; place-items: center; min-width: 1.7em; height: 1.7em; padding-inline: 0.2em; background: var(--door); font: 400 clamp(1.25rem, 2.2vw, 2rem)/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.door.eve .n span { font-size: clamp(1.6rem, 3vw, 2.75rem); }
+.door:hover { transform: translate(-2px, -2px); }
+.door:active { transform: translate(1px, 1px); }
+.door:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+.door:disabled { cursor: not-allowed; }
+.door.locked { background: var(--door-2); }
+.door.locked .n span { background: var(--door-2); color: var(--color-well-muted); }
+.door.ready .n span { color: var(--color-accent); }
+.door.open { background: var(--color-well-2); }
+.door.open::before, .door.open::after { display: none; }
+.door.open img { position: absolute; inset: var(--space-xs) var(--space-xs) var(--space-lg); width: calc(100% - 2 * var(--space-xs)); height: calc(100% - var(--space-xs) - var(--space-lg)); object-fit: contain; }
+.door.open .n { inset: auto 0 0 auto; display: block; }
+.door.open .nm { position: absolute; inset: var(--space-xs) var(--space-xs) var(--space-lg); display: grid; place-items: center; text-align: center; font: 400 clamp(0.75rem, 1vw, 0.95rem)/1.15 var(--font-display); color: var(--color-well-ink); overflow-wrap: break-word; min-width: 0; }
+.door.open .n span { min-width: 0; height: auto; padding: var(--space-3xs) var(--space-xs); background: var(--color-well-ink); color: var(--color-well); font-size: var(--text-sm); }
+.door.shake { animation: nudge 0.4s var(--ease-out); }
+@keyframes nudge { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.hint { min-height: 1.5em; margin-top: var(--space-md); color: var(--color-gold-2); font-size: var(--text-sm); }
+
+/* tonight's bottle */
+.tonight { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: center; padding-block: var(--section-gap) var(--section-gap-s); }
+.tonight .shot { margin: 0; background: var(--color-well-2); aspect-ratio: 4 / 5; max-width: 100%; display: grid; place-items: center; padding: var(--space-xl); }
+.tonight .shot img { width: 72%; max-height: 100%; height: auto; object-fit: contain; }
+.tonight .shot figcaption { align-self: end; justify-self: start; font: 600 var(--text-xs)/1.35 var(--font-outlier); color: var(--color-well-muted); }
+.tonight h2 { font-size: var(--text-section); margin-bottom: var(--space-xl); }
+.statement { padding-block: var(--section-gap); }
+.statement h2 { font-size: var(--text-section); max-width: 18ch; }
+.statement p { margin-top: var(--space-lg); color: var(--color-ink-2); }
+
+/* the label as a ruled list, a cream well on the dusk */
+.well { background: var(--color-well); color: var(--color-well-ink); border: var(--rule-bar) solid var(--color-well-ink); outline: var(--rule-hair) solid var(--color-gold); outline-offset: -7px; box-shadow: var(--shadow-card); padding: var(--space-xl); }
+.well h3 { font-size: var(--text-title); color: var(--color-well-ink); padding-bottom: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-gold); }
+.well .by { margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-well-ink-2); }
+.facts { margin: var(--space-lg) 0 0; display: grid; }
+.facts > div { display: grid; grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr); gap: var(--space-md); padding-block: var(--space-sm); border-top: var(--rule-hair) dotted var(--color-well-rule); }
+.facts dt { font: 600 var(--text-xs)/1.5 var(--font-outlier); color: var(--color-well-muted); }
+.facts dd { margin: 0; color: var(--color-well-ink); font-size: var(--text-md); }
+.scale { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-sm); align-items: center; }
+.segs { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-3xs); }
+.segs i { height: 10px; background: var(--color-well-rule); }
+.segs i.on { background: var(--color-well-ink-2); }
+.scale .v { font-size: var(--text-sm); color: var(--color-well-ink-2); font-variant-numeric: tabular-nums; }
+.src { margin-top: var(--space-md); font: 600 var(--text-xs)/1.4 var(--font-outlier); color: var(--color-well-muted); }
+
+/* the ledger */
+.ledger { padding-block: var(--section-gap-s) var(--section-gap); border-top: var(--rule-bar) solid var(--color-ink); }
+.ledger h2 { font-size: var(--text-section); margin-bottom: var(--space-xl); }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { text-align: left; font: 500 var(--text-sm)/1.3 var(--font-body); color: var(--color-muted); padding: var(--space-sm) var(--space-md) var(--space-sm) 0; border-bottom: var(--rule-hair) solid var(--color-rule); }
+td { padding: var(--space-md) var(--space-md) var(--space-md) 0; border-bottom: var(--rule-hair) solid var(--color-rule); color: var(--color-ink-2); vertical-align: middle; }
+td.day { font: 400 var(--text-xl)/1 var(--font-display); color: var(--color-ink); width: 3.5rem; }
+td.beer { color: var(--color-ink); }
+td .row-btn { white-space: nowrap; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--color-rule); text-underline-offset: 0.2em; transition: text-decoration-color var(--dur-short) var(--ease-out); }
+td .row-btn:hover { text-decoration-color: var(--color-gold); }
+td .row-btn:active { color: var(--color-gold-2); }
+td .row-btn:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
+.stars-ro { color: var(--color-gold); letter-spacing: 0; }
+.empty { color: var(--color-ink-2); padding-block: var(--space-lg); }
+
+/* colophon */
+.colophon { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-lg) var(--space-2xl); align-items: start; padding-block: var(--space-2xl); border-top: var(--rule-hair) solid var(--color-rule); }
+.colophon p { color: var(--color-muted); font-size: var(--text-sm); max-width: 52ch; }
+.owner { display: grid; gap: var(--space-sm); justify-items: start; }
+.owner label { font-size: var(--text-sm); color: var(--color-ink-2); }
+.quiet { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-muted); border-radius: var(--radius-pill); background: transparent; color: var(--color-ink); font: 600 var(--text-sm)/1 var(--font-outlier); white-space: nowrap; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out); }
+.quiet:hover { background: var(--color-paper-2); }
+.quiet:active { transform: translateY(1px); }
+.quiet:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
+.quiet:disabled { opacity: 0.55; cursor: not-allowed; }
+.quiet[aria-pressed="true"] { background: var(--color-gold); color: var(--color-well-ink); border-color: var(--color-gold); }
+select.quiet { padding-right: var(--space-xl); background: var(--color-paper-2); }
+
+/* the tasting card */
+dialog { padding: 0; border: 0; background: transparent; color: var(--color-well-ink); width: min(820px, calc(100% - 2 * var(--space-md))); max-height: calc(100dvh - 2 * var(--space-md)); overflow: auto; }
+dialog::backdrop { background: var(--color-scrim); }
+.card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); background: var(--color-well); border: var(--rule-bar) solid var(--color-well-ink); outline: var(--rule-hair) solid var(--color-gold); outline-offset: -7px; }
+.card .shot { position: relative; display: grid; place-items: center; padding: var(--space-xl); background: var(--color-well-2); min-height: 260px; }
+.card .shot img { max-height: 340px; width: auto; object-fit: contain; }
+.card .big { position: absolute; top: var(--space-md); left: var(--space-lg); font: 400 var(--text-3xl)/1 var(--font-display); color: var(--color-accent); }
+.info { padding: var(--space-xl); display: grid; gap: var(--space-md); align-content: start; min-width: 0; }
+.info h2 { font-size: var(--text-2xl); color: var(--color-well-ink); line-height: 1.05; }
+.sub { font-size: var(--text-sm); color: var(--color-well-ink-2); }
+.rate { display: grid; gap: var(--space-sm); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-gold); }
+.rate strong { font: 400 var(--text-lg)/1 var(--font-display); }
+.stars { display: flex; gap: var(--space-2xs); }
+.stars button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--color-well-rule); font: 400 1.75rem/1 var(--font-body); cursor: pointer; transition: color var(--dur-micro) var(--ease-out); }
+.stars button:hover { color: var(--color-gold); }
+.stars button:active { transform: translateY(1px); }
+.stars button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 0; }
+.stars button.on { color: var(--color-gold); }
+textarea { width: 100%; min-height: 72px; padding: var(--space-sm); border: var(--rule-hair) solid var(--color-well-muted); border-radius: 0; background: var(--color-well-2); color: var(--color-well-ink); font-size: var(--text-md); resize: vertical; }
+textarea:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; }
+.card-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); }
+.card-actions .quiet { color: var(--color-well-ink); border-color: var(--color-well-ink-2); }
+.card-actions .quiet:hover { background: var(--color-well-2); }
+.card-actions .btn:focus-visible, .card-actions .quiet:focus-visible { outline-color: var(--color-accent); }
+.saved { font-size: var(--text-sm); color: var(--color-well-ink-2); }
+
+@media (max-width: 60rem) {
+  .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: var(--space-xl); padding-block: var(--space-xl) var(--space-2xl); }
+  .wall { justify-self: stretch; width: 100%; }
+  .tonight { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .tonight .shot { aspect-ratio: auto; height: 320px; }
+  .card { grid-template-columns: minmax(0, 1fr); }
+  .card .shot { min-height: 0; padding: var(--space-lg); }
+  .card .shot img { max-height: 220px; }
+  .colophon { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 40rem) {
+  .wall { gap: var(--space-xs); }
+  .well, .info { padding: var(--space-lg); }
+  .facts > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
+  .wide { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .door, .btn, .link, .quiet { transition: none; } .door.shake { animation: none; } }
+
+:root { --behind-bg: var(--color-well-2); --leaf-bg: var(--door); --leaf-back-bg: var(--door-2); }
+.door.swing .leaf-front .n span { background: var(--door); }
+
+/* the door swing and the card that grows out of it: transform and opacity only */
+.door.swing { overflow: visible; z-index: var(--z-raised); perspective: 700px; }
+.door.swing::before, .door.swing::after { display: none; }
+.door .behind { position: absolute; inset: 0; overflow: hidden; background: var(--behind-bg); }
+.door .behind img { position: absolute; inset: var(--space-xs) var(--space-xs) var(--space-lg); width: calc(100% - 2 * var(--space-xs)); height: calc(100% - var(--space-xs) - var(--space-lg)); object-fit: var(--behind-fit, contain); mix-blend-mode: var(--behind-blend, multiply); animation: rise 640ms var(--ease-out) 120ms both; }
+.door .behind .nm { animation: rise 640ms var(--ease-out) 120ms both; }
+.door .leaf { position: absolute; inset: 0; transform-origin: left center; transform-style: preserve-3d; animation: swing 760ms var(--ease-out) forwards; }
+.door .leaf-front, .door .leaf-back { position: absolute; inset: 0; backface-visibility: hidden; }
+.door .leaf-front { background: var(--leaf-bg); box-shadow: var(--shadow-door); }
+.door .leaf-front::before, .door .leaf-front::after { content: ""; position: absolute; background: var(--color-gold); }
+.door .leaf-front::before { left: 50%; top: 0; bottom: 0; width: var(--rule-hair); }
+.door .leaf-front::after { top: 50%; left: 0; right: 0; height: var(--rule-hair); }
+.door .leaf-back { background: var(--leaf-back-bg); transform: rotateY(180deg); }
+@keyframes swing { 0% { transform: rotateY(0deg); } 14% { transform: rotateY(9deg); } 26% { transform: rotateY(-4deg); } 100% { transform: rotateY(-112deg); } }
+@keyframes rise { from { opacity: 0; transform: scale(0.82) translateY(6px); } to { opacity: 1; transform: none; } }
+dialog:focus { outline: none; }
+dialog[open]::backdrop { animation: fadein 360ms var(--ease-out); }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+dialog .grow-in { animation: fadein 300ms var(--ease-out) 160ms both; }
+@media (prefers-reduced-motion: reduce) { .door .leaf, .door .behind img, .door .behind .nm, dialog[open]::backdrop, dialog .grow-in { animation: none; } }
+</style>
+<script src="./config.js"></script>
+</head>
+<body>
+
+<header class="container">
+  <div class="mast">
+    <a class="mark" href="#top" id="top">Øljulekalender</a>
+    <span class="count" id="count">Laster kalenderen</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero container" aria-labelledby="h-hero">
+    <div>
+      <h1 id="h-hero">Én flaske bak hver luke</h1>
+      <p class="lead">Åpne dagens luke her samtidig med den på hylla.</p>
+      <div class="actions">
+        <button type="button" class="btn" id="todayBtn" disabled>Første luke 1. desember</button>
+        <a class="link" href="#ledger">Det du har smakt</a>
+      </div>
+      <div class="hint" id="hint" aria-live="polite"></div>
+    </div>
+    <div class="wall" id="wall" aria-label="Kalenderluker"></div>
+  </section>
+
+  <section class="container" id="tonightWrap" aria-live="polite"></section>
+
+  <section class="ledger container" id="ledger" aria-labelledby="h-ledger">
+    <h2 id="h-ledger">Smakt så langt</h2>
+    <div id="ledgerBody"></div>
+  </section>
+</main>
+
+<footer class="colophon container">
+  <p>Smaksnotater og skalaer fra Vinmonopolet. Lukene låses opp klokka 00.00 norsk tid, én hver kveld fram til julaften.</p>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dName" tabindex="-1">
+  <div class="card">
+    <div class="shot"><span class="big" id="dDay"></span><span id="dImgWrap"></span></div>
+    <div class="info">
+      <div><h2 id="dName"></h2><p class="sub" id="dSub"></p></div>
+      <dl class="facts" id="dFacts"></dl>
+      <p class="src" id="dSrc"></p>
+      <div class="rate" id="dRate">
+        <div class="card-actions"><strong>Din dom</strong><span class="saved" id="dSaved" aria-live="polite"></span></div>
+        <div class="stars" id="dStars"></div>
+        <label class="visually-hidden" for="dComment">Notat</label>
+        <textarea id="dComment" rows="2" placeholder="Hva syntes du? (valgfritt)"></textarea>
+      </div>
+      <div class="card-actions"><button type="button" class="quiet" id="dClose">Lukk</button><button type="button" class="btn" id="dSave">Lagre</button></div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+const YEAR = 2026;
+// Shuffled like a real advent calendar and fixed so the wall never jumps; Christmas Eve last, as the double door.
+const LAYOUT = [7,19,2,13,10,16,4,21,9,1,15,11,23,6,18,3,14,20,8,12,22,5,17,24];
+const $ = s => document.querySelector(s);
+
+/* ---------- door swing and the card that grows out of it ---------- */
+const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+function swingDoor(btn, behindHtml){
+  if (!btn || reduceMotion()) return Promise.resolve();
+  const face = btn.innerHTML;
+  btn.classList.add("swing");
+  btn.innerHTML = `<span class="behind">${behindHtml}</span><span class="leaf" aria-hidden="true"><span class="leaf-front">${face}</span><span class="leaf-back"></span></span>`;
+  return new Promise(res => { const leaf = btn.querySelector(".leaf"); let done = false; const fin = () => { if (!done){ done = true; setTimeout(res, 120); } }; leaf.addEventListener("animationend", fin, {once: true}); setTimeout(fin, 1100); });
+}
+let growFrom = null;
+function rectDelta(from, to){
+  const a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+  if (!a.width || !b.width) return null;
+  return `translate(${(a.left + a.width/2) - (b.left + b.width/2)}px, ${(a.top + a.height/2) - (b.top + b.height/2)}px) scale(${a.width/b.width}, ${a.height/b.height})`;
+}
+function openFrom(dlg, el){
+  growFrom = el || null;
+  dlg.showModal();
+  // Start at the top of the card: no jump down to the first button on a phone.
+  dlg.focus({preventScroll: true});
+  dlg.scrollTop = 0;
+  requestAnimationFrame(() => { dlg.scrollTop = 0; });
+  const inner = dlg.querySelector(".info") || dlg.firstElementChild;
+  if (inner){ inner.classList.remove("grow-in"); void inner.offsetWidth; inner.classList.add("grow-in"); }
+  if (!el || reduceMotion() || !dlg.animate) return;
+  const t = rectDelta(el, dlg); if (!t) return;
+  dlg.animate([{transform: t, opacity: 0.35}, {transform: "none", opacity: 1}], {duration: 520, easing: "cubic-bezier(0.16, 1, 0.3, 1)"});
+}
+function closeTo(dlg, el){
+  const target = (el && el.isConnected) ? el : (growFrom && growFrom.isConnected ? growFrom : null);
+  if (!target || reduceMotion() || !dlg.animate || !dlg.open){ dlg.close(); return; }
+  const t = rectDelta(target, dlg); if (!t){ dlg.close(); return; }
+  const an = dlg.animate([{transform: "none", opacity: 1}, {transform: t, opacity: 0.2}], {duration: 300, easing: "cubic-bezier(0.7, 0, 0.84, 0)"});
+  an.onfinish = () => dlg.close();
+}
+const esc = s => String(s ?? "").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pad = n => String(n).padStart(2,"0");
+const simDate = null;
+const realToday = () => new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+const osloToday = () => simDate || realToday();
+const unlocked = d => osloToday() >= `${YEAR}-12-${pad(d)}`;
+const latestUnlocked = () => { for (let d = 24; d >= 1; d--) if (unlocked(d)) return d; return 0; };
+
+let doors = {}, opened = {}, ratings = {}, db = null, preview = false, current = null, stars = 0;
+const visible = d => preview || unlocked(d);
+const isOpen = d => visible(d) && (opened[d] || preview);
+const fmtAbv = a => String(a).replace(".", ",") + " %";
+const fmtSize = s => String(s || "").replace(" l", " liter").replace("0.", "0,");
+
+function render(){
+  const n = Object.keys(doors).length, open = Object.keys(opened).length, today = osloToday();
+  $("#count").textContent = !n ? "Ingen luker ennå" : today < `${YEAR}-12-01` ? `${n} flasker venter` : `${open} av 24 luker åpnet`;
+
+  $("#wall").innerHTML = LAYOUT.map(d=>{
+    const b = doors[d], eve = d === 24 ? " eve" : "";
+    if (isOpen(d) && b) return `<button type="button" class="door open${eve}" data-day="${d}" aria-label="Luke ${d}: ${esc(b.name)}">${b.img ? `<img src="${esc(b.img)}" alt="" loading="lazy">` : `<span class="nm" aria-hidden="true">${esc(b.name)}</span>`}<span class="n"><span>${d}</span></span></button>`;
+    const cls = visible(d) ? "ready" : "locked";
+    return `<button type="button" class="door ${cls}${eve}" data-day="${d}" aria-label="Luke ${d}${visible(d) ? ", klar til å åpnes" : ", låst"}"><span class="n"><span>${d}</span></span></button>`;
+  }).join("");
+
+  const t = preview ? 24 : latestUnlocked();
+  const tb = $("#todayBtn");
+  if (t && doors[t]){ tb.disabled = false; tb.textContent = preview ? "Åpne luke 24" : `Åpne luke ${t}`; tb.dataset.day = t; }
+  else { tb.disabled = true; tb.textContent = today < `${YEAR}-12-01` ? "Første luke 1. desember" : "Ingen luke klar"; delete tb.dataset.day; }
+
+  renderTonight(t);
+  renderLedger();
+}
+
+function factsHtml(b){
+  const v = b.vmp || {};
+  const rows = [
+    ["Stil", [v.category || b.style, b.abv ? fmtAbv(b.abv) : "", b.size ? fmtSize(b.size) : ""].filter(Boolean).join(", ")],
+    ["Farge", v.color], ["Lukt", v.smell], ["Smak", v.taste],
+  ].filter(([,x])=>x).map(([k,x])=>`<div><dt>${k}</dt><dd>${esc(x)}</dd></div>`);
+  const sc = (label, val) => val == null ? "" : `<div><dt>${label}</dt><dd class="scale"><span class="segs" aria-hidden="true">${Array.from({length:12},(_,i)=>`<i class="${i<val?'on':''}"></i>`).join("")}</span><span class="v">${val} av 12</span></dd></div>`;
+  rows.push(sc("Fylde", v.body), sc("Friskhet", v.freshness), sc("Bitterhet", v.bitterness));
+  if (v.ingredients) rows.push(`<div><dt>Råvarer</dt><dd>${esc(v.ingredients)}</dd></div>`);
+  if ((v.goodFor||[]).length) rows.push(`<div><dt>Passer til</dt><dd>${esc(v.goodFor.join(", "))}</dd></div>`);
+  return rows.join("");
+}
+const origin = v => [v.producer, [v.district, v.country].filter(Boolean).join(", ")].filter(Boolean).join(", ");
+const srcLine = v => v.by === "brewery" ? "Beskrivelse fra bryggeriet. Vinmonopolet har ikke smakt dette ølet ennå." : v.by === "Untappd" ? "Beskrivelse fra bryggeriet, via Untappd. Vinmonopolet har ikke smakt dette ølet ennå." : v.by === "Claude" ? "Smaksnotater skrevet for kalenderen; ølet er ikke i Vinmonopolets utvalg." : "Smaksnotater og skalaer fra Vinmonopolet.";
+
+function renderTonight(t){
+  const wrap = $("#tonightWrap");
+  if (!t || !doors[t]){
+    wrap.className = "statement container";
+    wrap.innerHTML = Object.keys(doors).length ? `<h2>Den første flasken venter til 1. desember</h2><p>Til da er alle lukene låst, også her.</p>` : "";
+    return;
+  }
+  const b = doors[t], v = b.vmp || {};
+  if (!isOpen(t)){
+    wrap.className = "statement container";
+    wrap.innerHTML = `<h2>Luke ${t} er klar</h2><p>Åpne den i veggen over, eller med knappen øverst.</p>`;
+    return;
+  }
+  wrap.className = "tonight container";
+  wrap.innerHTML = `<figure class="shot">${b.img ? `<img src="${esc(b.img)}" alt="${esc(b.name)}">` : ""}<figcaption>Luke ${t}</figcaption></figure>
+    <div><h2>${preview ? "Julaftens flaske" : "Kveldens flaske"}</h2>
+      <div class="well"><h3>${esc(b.name)}</h3><p class="by">${esc(origin(v))}</p><dl class="facts">${factsHtml(b)}</dl><p class="src">${srcLine(v)}</p></div></div>`;
+}
+
+function renderLedger(){
+  const days = Object.keys(opened).map(Number).filter(d=>doors[d]).sort((a,b)=>a-b);
+  if (!days.length){ $("#ledgerBody").innerHTML = `<p class="empty">Ingen luker er åpnet ennå. Her samles hver flaske du åpner, med din egen dom.</p>`; return; }
+  $("#ledgerBody").innerHTML = `<div class="table-wrap"><table><thead><tr><th scope="col">Luke</th><th scope="col">Øl</th><th scope="col" class="wide">Stil</th><th scope="col">Alkohol</th><th scope="col">Din dom</th></tr></thead><tbody>${days.map(d=>{
+    const b = doors[d], r = ratings[d];
+    return `<tr><td class="day">${d}</td><td class="beer"><button type="button" class="row-btn" data-card="${d}">${esc(b.name)}</button></td><td class="wide">${esc((b.vmp||{}).category || b.style)}</td><td>${b.abv ? fmtAbv(b.abv) : ""}</td><td>${r && r.stars ? `<span class="stars-ro" aria-label="${r.stars} av 5">${"★".repeat(r.stars)}</span>` : "Ikke vurdert"}</td></tr>`;
+  }).join("")}</tbody></table></div>`;
+}
+
+async function openDoor(d){
+  const btn = document.querySelector(`.door[data-day="${d}"]`);
+  if (!visible(d)){
+    btn?.classList.remove("shake"); void btn?.offsetWidth; btn?.classList.add("shake");
+    $("#hint").textContent = `Luke ${d} åpnes ${d}. desember.`;
+    return;
+  }
+  if (!doors[d]){ $("#hint").textContent = `Luke ${d} er ikke fylt ennå.`; return; }
+  $("#hint").textContent = "";
+  if (!preview && !opened[d]){
+    const b = doors[d];
+    await swingDoor(btn, b.img ? `<img src="${esc(b.img)}" alt="">` : `<span class="nm">${esc(b.name)}</span>`);
+    opened[d] = true; render();
+    if (db) { try { await sbUpsert({day: d, opened_at: new Date().toISOString()}); } catch(e){} }
+  }
+  showCard(d, document.querySelector(`.door[data-day="${d}"]`));
+}
+
+function showCard(d, fromEl){
+  const b = doors[d], v = b.vmp || {};
+  current = d;
+  $("#dDay").textContent = d;
+  $("#dImgWrap").innerHTML = b.img ? `<img src="${esc(b.img)}" alt="${esc(b.name)}">` : "";
+  $("#dName").textContent = b.name;
+  $("#dSub").textContent = origin(v);
+  $("#dFacts").innerHTML = factsHtml(b);
+  $("#dSrc").textContent = srcLine(v);
+  const r = ratings[d] || {};
+  stars = r.stars || 0;
+  $("#dComment").value = r.note || "";
+  $("#dSaved").textContent = r.stars ? "Lagret" : "";
+  const canRate = !preview && !!db;
+  $("#dRate").hidden = !canRate; $("#dSave").hidden = !canRate;
+  renderStars();
+  openFrom($("#dlg"), fromEl);
+}
+function renderStars(){
+  $("#dStars").innerHTML = [1,2,3,4,5].map(i=>`<button type="button" class="${i<=stars?'on':''}" data-star="${i}" aria-label="${i} av 5" aria-pressed="${i<=stars}">★</button>`).join("");
+}
+
+document.addEventListener("click", ev=>{
+  const door = ev.target.closest(".door"); if (door){ openDoor(+door.dataset.day); return; }
+  const row = ev.target.closest("[data-card]"); if (row){ showCard(+row.dataset.card, row); return; }
+  const st = ev.target.closest("[data-star]"); if (st){ stars = +st.dataset.star; renderStars(); $("#dSaved").textContent = ""; }
+});
+$("#todayBtn").addEventListener("click", ()=>{ const d = +$("#todayBtn").dataset.day; if (d) openDoor(d); });
+$("#dClose").addEventListener("click", ()=>closeTo($("#dlg"), document.querySelector(`.door[data-day="${current}"]`)));
+$("#dlg").addEventListener("cancel", ev=>{ ev.preventDefault(); closeTo($("#dlg"), document.querySelector(`.door[data-day="${current}"]`)); });
+$("#dSave").addEventListener("click", async ()=>{
+  if (!db || current == null) return;
+  const data = {stars, note: $("#dComment").value.trim().slice(0,500), at: new Date().toISOString()};
+  try { await sbUpsert({day: current, stars: data.stars, note: data.note, updated_at: data.at}); ratings[current] = data; $("#dSaved").textContent = "Lagret"; renderLedger(); }
+  catch(e){ $("#dSaved").textContent = "Kunne ikke lagre. Prøv igjen."; }
+});
+
+/* ---------- Supabase: doors arrive only from their date (enforced by the database), ratings are his ---------- */
+const SB = window.OLK_CONFIG || {};
+const sbHeaders = () => ({ apikey: SB.anonKey, Authorization: "Bearer " + SB.anonKey });
+async function sbGet(path){
+  const r = await fetch(`${SB.url}/rest/v1/${path}`, { headers: sbHeaders() });
+  if (!r.ok) throw new Error("load " + r.status);
+  return r.json();
+}
+async function sbUpsert(row){
+  const r = await fetch(`${SB.url}/rest/v1/ratings?on_conflict=day`, {
+    method: "POST",
+    headers: { ...sbHeaders(), "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" },
+    body: JSON.stringify(row),
+  });
+  if (!r.ok) throw new Error("save " + r.status);
+}
+let loadedOnce = false;
+async function load(){
+  try{
+    const [d, r] = await Promise.all([sbGet("doors?select=day,data"), sbGet("ratings?select=day,stars,note,opened_at")]);
+    doors = {}; d.forEach(x=>{ doors[x.day] = { ...x.data, day: x.day }; });
+    opened = {}; ratings = {};
+    r.forEach(x=>{ if (x.opened_at) opened[x.day] = true; if (x.stars || x.note) ratings[x.day] = { stars: x.stars || 0, note: x.note || "" }; });
+    db = true; loadedOnce = true; render();
+  }catch(e){
+    $("#count").textContent = loadedOnce ? "Får ikke oppdatert kalenderen akkurat nå" : "Får ikke kontakt med kalenderen. Prøv igjen om litt.";
+  }
+}
+render();
+if (!SB.url || !SB.anonKey){ $("#count").textContent = "Kalenderen er ikke koblet til ennå"; }
+else { load(); setInterval(load, 120000); setInterval(render, 60000); }
+</script>
+</body>
+</html>
